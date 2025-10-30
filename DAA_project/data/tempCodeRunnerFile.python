@@ -1,0 +1,347 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler, LabelEncoder
+from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
+from sklearn.naive_bayes import GaussianNB
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.svm import SVC
+from sklearn.neural_network import MLPClassifier
+from sklearn.mixture import GaussianMixture
+import os
+import warnings
+warnings.filterwarnings('ignore')
+
+# Create output directories
+def create_output_dirs():
+    output_dir = 'covid_results'
+    confusion_dir = os.path.join(output_dir, 'confusion_matrices')
+    report_dir = os.path.join(output_dir, 'classification_reports')
+    
+    for directory in [output_dir, confusion_dir, report_dir]:
+        if not os.path.exists(directory):
+            os.makedirs(directory)
+    
+    return output_dir, confusion_dir, report_dir
+
+# Global variables for output directories
+OUTPUT_DIR, CONFUSION_DIR, REPORT_DIR = create_output_dirs()
+
+def plot_confusion_matrix(cm, title, classes):
+    plt.figure(figsize=(8, 6))
+    sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', xticklabels=classes, yticklabels=classes)
+    plt.xlabel('Predicted')
+    plt.ylabel('True')
+    plt.title(f'Confusion Matrix - {title}')
+    plt.tight_layout()
+    output_path = os.path.join(CONFUSION_DIR, f'confusion_matrix_{title.replace(" ", "_")}.png')
+    plt.savefig(output_path)
+    plt.close()
+
+def save_classification_report(y_test, y_pred, title, class_names):
+    report = classification_report(y_test, y_pred, target_names=class_names, output_dict=True)
+    
+    # Convert to DataFrame for better visualization
+    df = pd.DataFrame(report).transpose()
+    
+    plt.figure(figsize=(10, 8))
+    sns.heatmap(df.iloc[:-1, :].astype(float), annot=True, cmap='viridis', fmt='.2f')
+    plt.title(f'Classification Report - {title}')
+    plt.tight_layout()
+    output_path = os.path.join(REPORT_DIR, f'classification_report_{title.replace(" ", "_")}.png')
+    plt.savefig(output_path)
+    plt.close()
+
+def load_and_preprocess_data():
+    print("Loading COVID-19 dataset...")
+    
+    # Try to load the data file
+    try:
+        data = pd.read_csv('d:/NNML/5 Dataset/ALL/Covid.csv')
+        print(f"Dataset loaded successfully with {len(data)} records")
+    except FileNotFoundError:
+        print("COVID-19 dataset not found in the expected location.")
+        try:
+            # Try to download from the provided URL
+            import requests
+            url = "https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/4e4e5a98-448d-4157-a079-405ec18b3d45"
+            response = requests.get(url)
+            if response.status_code == 200:
+                with open('Covid.csv', 'wb') as f:
+                    f.write(response.content)
+                print("Dataset downloaded successfully")
+                data = pd.read_csv('Covid.csv')
+            else:
+                print(f"Failed to download dataset: HTTP {response.status_code}")
+                return None, None, None, None, None
+        except Exception as e:
+            print(f"Error downloading dataset: {str(e)}")
+            return None, None, None, None, None
+    
+    # Display sample of the dataset
+    print("\nDataset sample:")
+    print(data.head())
+    print("\nColumns:", data.columns.tolist())
+    
+    # For this dataset, we'll use the "Sentiment" column as our target
+    # The data also seems to have product reviews and ratings
+    
+    # Check if expected columns exist
+    required_columns = ['Sentiment']
+    if not all(col in data.columns for col in required_columns):
+        print("Required columns not found in the dataset. Available columns:", data.columns.tolist())
+        
+        # Let's try to identify the sentiment/emotion column
+        sentiment_cols = [col for col in data.columns if any(term in col.lower() for term in ['sentiment', 'emotion', 'feeling', 'rating'])]
+        
+        if sentiment_cols:
+            print(f"Found potential sentiment columns: {sentiment_cols}")
+            target_col = sentiment_cols[0]
+        else:
+            # If we can't find a direct sentiment column, use the 'Rating' column if available
+            if 'Rating' in data.columns:
+                target_col = 'Rating'
+                print("Using 'Rating' as the target column")
+            else:
+                print("Could not identify an appropriate target column")
+                return None, None, None, None, None
+    else:
+        target_col = 'Sentiment'
+    
+    # Get unique class names
+    class_names = data[target_col].unique().tolist()
+    print(f"Target column: {target_col}")
+    print(f"Classes: {class_names}")
+    print(f"Class distribution: \n{data[target_col].value_counts()}")
+    
+    # For features, we'll use other available columns that might be useful
+    # Exclude the target and any non-informative columns
+    exclude_cols = [target_col, 'id', 'user_id', 'date', 'time', 'text']
+    feature_cols = [col for col in data.columns if col not in exclude_cols and 
+                   col in data.columns and data[col].dtype != 'object']
+    
+    if not feature_cols:
+        print("No numerical feature columns available. Trying with categorical columns...")
+        # If no numerical features, try with categorical features
+        categorical_cols = [col for col in data.columns if col not in exclude_cols and 
+                           col in data.columns and data[col].dtype == 'object']
+        
+        if not categorical_cols:
+            print("No suitable feature columns found")
+            return None, None, None, None, None
+            
+        # Encode categorical features
+        encoders = {}
+        encoded_features = pd.DataFrame()
+        
+        for col in categorical_cols:
+            le = LabelEncoder()
+            encoded_features[col] = le.fit_transform(data[col].fillna('unknown'))
+            encoders[col] = le
+        
+        X = encoded_features.values
+    else:
+        # Use numerical features
+        print(f"Using numerical features: {feature_cols}")
+        X = data[feature_cols].fillna(0).values
+    
+    # Encode the target variable if needed
+    if data[target_col].dtype == 'object':
+        le = LabelEncoder()
+        y = le.fit_transform(data[target_col].fillna('unknown'))
+        class_names = le.classes_.tolist()
+    else:
+        y = data[target_col].values
+    
+    # Normalize features
+    scaler = StandardScaler()
+    X = scaler.fit_transform(X)
+    
+    # Split into train and test sets
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+    
+    return X_train, X_test, y_train, y_test, class_names
+
+def naive_bayes(X_train, X_test, y_train, y_test, class_names):
+    print("\n--- Naive Bayes ---")
+    model = GaussianNB()
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    
+    print(f"Accuracy: {accuracy_score(y_test, y_pred):.4f}")
+    print("\nClassification Report:")
+    print(classification_report(y_test, y_pred, target_names=class_names))
+    
+    cm = confusion_matrix(y_test, y_pred)
+    print("\nConfusion Matrix:")
+    print(cm)
+    plot_confusion_matrix(cm, "Naive Bayes", class_names)
+    save_classification_report(y_test, y_pred, "Naive Bayes", class_names)
+
+def knn(X_train, X_test, y_train, y_test, class_names):
+    print("\n--- K-Nearest Neighbors ---")
+    model = KNeighborsClassifier(n_neighbors=5)
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    
+    print(f"Accuracy: {accuracy_score(y_test, y_pred):.4f}")
+    print("\nClassification Report:")
+    print(classification_report(y_test, y_pred, target_names=class_names))
+    
+    cm = confusion_matrix(y_test, y_pred)
+    print("\nConfusion Matrix:")
+    print(cm)
+    plot_confusion_matrix(cm, "KNN", class_names)
+    save_classification_report(y_test, y_pred, "KNN", class_names)
+
+def decision_tree(X_train, X_test, y_train, y_test, class_names):
+    print("\n--- Decision Tree ---")
+    model = DecisionTreeClassifier(random_state=42)
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    
+    print(f"Accuracy: {accuracy_score(y_test, y_pred):.4f}")
+    print("\nClassification Report:")
+    print(classification_report(y_test, y_pred, target_names=class_names))
+    
+    cm = confusion_matrix(y_test, y_pred)
+    print("\nConfusion Matrix:")
+    print(cm)
+    plot_confusion_matrix(cm, "Decision Tree", class_names)
+    save_classification_report(y_test, y_pred, "Decision Tree", class_names)
+
+def bayesian_belief(X_train, X_test, y_train, y_test, class_names):
+    print("\n--- Bayesian Belief Network ---")
+    model = GaussianNB(var_smoothing=1e-7)
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    
+    print(f"Accuracy: {accuracy_score(y_test, y_pred):.4f}")
+    print("\nClassification Report:")
+    print(classification_report(y_test, y_pred, target_names=class_names))
+    
+    cm = confusion_matrix(y_test, y_pred)
+    print("\nConfusion Matrix:")
+    print(cm)
+    plot_confusion_matrix(cm, "Bayesian Belief", class_names)
+    save_classification_report(y_test, y_pred, "Bayesian Belief", class_names)
+
+def svm(X_train, X_test, y_train, y_test, class_names):
+    print("\n--- Support Vector Machine ---")
+    model = SVC(kernel='rbf', C=1.0, random_state=42)
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    
+    print(f"Accuracy: {accuracy_score(y_test, y_pred):.4f}")
+    print("\nClassification Report:")
+    print(classification_report(y_test, y_pred, target_names=class_names))
+    
+    cm = confusion_matrix(y_test, y_pred)
+    print("\nConfusion Matrix:")
+    print(cm)
+    plot_confusion_matrix(cm, "SVM", class_names)
+    save_classification_report(y_test, y_pred, "SVM", class_names)
+
+def single_layer_perceptron(X_train, X_test, y_train, y_test, class_names):
+    print("\n--- Single Layer Perceptron ---")
+    model = MLPClassifier(hidden_layer_sizes=(1,), max_iter=500, random_state=42)
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    
+    print(f"Accuracy: {accuracy_score(y_test, y_pred):.4f}")
+    print("\nClassification Report:")
+    print(classification_report(y_test, y_pred, target_names=class_names))
+    
+    cm = confusion_matrix(y_test, y_pred)
+    print("\nConfusion Matrix:")
+    print(cm)
+    plot_confusion_matrix(cm, "Single Layer Perceptron", class_names)
+    save_classification_report(y_test, y_pred, "Single Layer Perceptron", class_names)
+
+def em_algorithm(X_train, X_test, y_train, y_test, class_names):
+    print("\n--- Expectation-Maximization Algorithm ---")
+    try:
+        # Fit one GMM for each class
+        models = {}
+        classes = np.unique(y_train)
+        
+        for c in classes:
+            class_samples = X_train[y_train == c]
+            if len(class_samples) > 0:
+                # Use more components for classes with more data
+                n_components = min(3, len(class_samples) // 10 if len(class_samples) > 20 else 1)
+                models[c] = GaussianMixture(n_components=n_components, 
+                                           covariance_type='full', 
+                                           random_state=42)
+                models[c].fit(class_samples)
+        
+        # Predict using the model with highest likelihood
+        y_pred = []
+        for x in X_test:
+            best_class = None
+            best_likelihood = -np.inf
+            for c, model in models.items():
+                likelihood = model.score_samples([x])[0]
+                if likelihood > best_likelihood:
+                    best_likelihood = likelihood
+                    best_class = c
+            y_pred.append(best_class)
+        
+        print(f"Accuracy: {accuracy_score(y_test, y_pred):.4f}")
+        print("\nClassification Report:")
+        print(classification_report(y_test, y_pred, target_names=class_names))
+        
+        cm = confusion_matrix(y_test, y_pred)
+        print("\nConfusion Matrix:")
+        print(cm)
+        plot_confusion_matrix(cm, "EM Algorithm", class_names)
+        save_classification_report(y_test, y_pred, "EM Algorithm", class_names)
+    except Exception as e:
+        print(f"Error in EM algorithm: {e}")
+        print("Using a fallback classifier instead.")
+        
+        # Fallback to simple Gaussian Naive Bayes
+        model = GaussianNB()
+        model.fit(X_train, y_train)
+        y_pred = model.predict(X_test)
+        
+        print(f"Accuracy: {accuracy_score(y_test, y_pred):.4f}")
+        print("\nClassification Report:")
+        print(classification_report(y_test, y_pred, target_names=class_names))
+        
+        cm = confusion_matrix(y_test, y_pred)
+        print("\nConfusion Matrix:")
+        print(cm)
+        plot_confusion_matrix(cm, "EM Algorithm (Fallback)", class_names)
+        save_classification_report(y_test, y_pred, "EM Algorithm (Fallback)", class_names)
+
+def main():
+    print("===== COVID-19 Dataset Analysis =====")
+    print(f"Output will be saved to: {os.path.abspath(OUTPUT_DIR)}")
+    
+    result = load_and_preprocess_data()
+    
+    if result is None or len(result) != 5:
+        return
+        
+    X_train, X_test, y_train, y_test, class_names = result
+    
+    print(f"Training set shape: {X_train.shape}")
+    print(f"Test set shape: {X_test.shape}")
+    
+    # Apply all algorithms
+    naive_bayes(X_train, X_test, y_train, y_test, class_names)
+    knn(X_train, X_test, y_train, y_test, class_names)
+    decision_tree(X_train, X_test, y_train, y_test, class_names)
+    bayesian_belief(X_train, X_test, y_train, y_test, class_names)
+    svm(X_train, X_test, y_train, y_test, class_names)
+    single_layer_perceptron(X_train, X_test, y_train, y_test, class_names)
+    em_algorithm(X_train, X_test, y_train, y_test, class_names)
+    
+    print(f"\nAnalysis complete. Results saved in {os.path.abspath(OUTPUT_DIR)}")
+
+if __name__ == "__main__":
+    main()

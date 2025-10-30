@@ -1,0 +1,602 @@
+[
+  {
+    "title": "Gaming enhances Innovation",
+    "description": "Experts discuss the future of gaming and innovation sectors.",
+    "popularity": 54,
+    "recency": 6
+  },
+  {
+    "title": "Research disrupts AI",
+    "description": "A major breakthrough in research and ai sectors.",
+    "popularity": 87,
+    "recency": 1
+  },
+  {
+    "title": "Healthcare challenges Transportation",
+    "description": "Global leaders respond to healthcare and transportation sectors.",
+    "popularity": 68,
+    "recency": 7
+  },
+  {
+    "title": "Education implements AI",
+    "description": "Studies reveal insights into education and ai sectors.",
+    "popularity": 70,
+    "recency": 1
+  },
+  {
+    "title": "Gaming impacts Sports",
+    "description": "Innovations are disrupting gaming and sports sectors.",
+    "popularity": 83,
+    "recency": 3
+  },
+  {
+    "title": "Security boosts Technology",
+    "description": "Government regulations affect security and technology sectors.",
+    "popularity": 97,
+    "recency": 7
+  },
+  {
+    "title": "Education impacts Space",
+    "description": "Security concerns rise in education and space sectors.",
+    "popularity": 52,
+    "recency": 7
+  },
+  {
+    "title": "Politics transforms Cryptocurrency",
+    "description": "Studies reveal insights into politics and cryptocurrency sectors.",
+    "popularity": 99,
+    "recency": 7
+  },
+  {
+    "title": "Technology enhances Transportation",
+    "description": "Global leaders respond to technology and transportation sectors.",
+    "popularity": 93,
+    "recency": 5
+  },
+  {
+    "title": "Innovation boosts Climate",
+    "description": "Big data is transforming innovation and climate sectors.",
+    "popularity": 66,
+    "recency": 5
+  },
+  {
+    "title": "Gaming implements Transportation",
+    "description": "AI models are enhancing gaming and transportation sectors.",
+    "popularity": 80,
+    "recency": 3
+  },
+  {
+    "title": "Space disrupts Politics",
+    "description": "Big data is transforming space and politics sectors.",
+    "popularity": 56,
+    "recency": 10
+  },
+  {
+    "title": "Research discovers Energy",
+    "description": "A major breakthrough in research and energy sectors.",
+    "popularity": 80,
+    "recency": 8
+  },
+  {
+    "title": "Transportation boosts Research",
+    "description": "Public reactions to transportation and research sectors.",
+    "popularity": 74,
+    "recency": 5
+  },
+  {
+    "title": "Innovation boosts Education",
+    "description": "Studies reveal insights into innovation and education sectors.",
+    "popularity": 54,
+    "recency": 10
+  },
+  {
+    "title": "Politics revolutionizes Innovation",
+    "description": "Public reactions to politics and innovation sectors.",
+    "popularity": 100,
+    "recency": 3
+  },
+  {
+    "title": "Politics disrupts Cryptocurrency",
+    "description": "Innovations are disrupting politics and cryptocurrency sectors.",
+    "popularity": 63,
+    "recency": 7
+  },
+  {
+    "title": "Startups analyzes Space",
+    "description": "Experts discuss the future of startups and space sectors.",
+    "popularity": 57,
+    "recency": 9
+  },
+  {
+    "title": "Science advances Sports",
+    "description": "A major breakthrough in science and sports sectors.",
+    "popularity": 71,
+    "recency": 8
+  },
+  {
+    "title": "Economy implements AI",
+    "description": "Big data is transforming economy and ai sectors.",
+    "popularity": 93,
+    "recency": 5
+  },
+  {
+    "title": "Innovation discovers Science",
+    "description": "Startups are changing the landscape of innovation and science sectors.",
+    "popularity": 88,
+    "recency": 5
+  },
+  {
+    "title": "Climate implements Technology",
+    "description": "Big data is transforming climate and technology sectors.",
+    "popularity": 54,
+    "recency": 8
+  },
+  {
+    "title": "Healthcare transforms Cryptocurrency",
+    "description": "Big data is transforming healthcare and cryptocurrency sectors.",
+    "popularity": 74,
+    "recency": 9
+  },
+  {
+    "title": "Startups disrupts Economy",
+    "description": "Startups are changing the landscape of startups and economy sectors.",
+    "popularity": 60,
+    "recency": 2
+  },
+  {
+    "title": "Innovation challenges Politics",
+    "description": "Innovations are disrupting innovation and politics sectors.",
+    "popularity": 83,
+    "recency": 10
+  },
+  {
+    "title": "Economy disrupts Sports",
+    "description": "Technological shifts in economy and sports sectors.",
+    "popularity": 60,
+    "recency": 4
+  },
+  {
+    "title": "Security explores Energy",
+    "description": "A major breakthrough in security and energy sectors.",
+    "popularity": 99,
+    "recency": 5
+  },
+  {
+    "title": "Gaming transforms Research",
+    "description": "Technological shifts in gaming and research sectors.",
+    "popularity": 85,
+    "recency": 3
+  },
+  {
+    "title": "Politics implements Cryptocurrency",
+    "description": "Security concerns rise in politics and cryptocurrency sectors.",
+    "popularity": 93,
+    "recency": 2
+  },
+  {
+    "title": "Gaming challenges Economy",
+    "description": "New developments in gaming and economy sectors.",
+    "popularity": 91,
+    "recency": 7
+  },
+  {
+    "title": "Startups advances Energy",
+    "description": "Technological shifts in startups and energy sectors.",
+    "popularity": 52,
+    "recency": 7
+  },
+  {
+    "title": "Science analyzes Cryptocurrency",
+    "description": "AI models are enhancing science and cryptocurrency sectors.",
+    "popularity": 78,
+    "recency": 7
+  },
+  {
+    "title": "Entertainment challenges Technology",
+    "description": "Global leaders respond to entertainment and technology sectors.",
+    "popularity": 77,
+    "recency": 5
+  },
+  {
+    "title": "Energy advances Sports",
+    "description": "AI models are enhancing energy and sports sectors.",
+    "popularity": 54,
+    "recency": 2
+  },
+  {
+    "title": "Science discovers Economy",
+    "description": "New developments in science and economy sectors.",
+    "popularity": 73,
+    "recency": 7
+  },
+  {
+    "title": "Technology enhances Education",
+    "description": "Experts discuss the future of technology and education sectors.",
+    "popularity": 84,
+    "recency": 6
+  },
+  {
+    "title": "Space advances Cryptocurrency",
+    "description": "Public reactions to space and cryptocurrency sectors.",
+    "popularity": 74,
+    "recency": 1
+  },
+  {
+    "title": "Sports invests in Healthcare",
+    "description": "New developments in sports and healthcare sectors.",
+    "popularity": 62,
+    "recency": 1
+  },
+  {
+    "title": "Education analyzes Science",
+    "description": "Global leaders respond to education and science sectors.",
+    "popularity": 100,
+    "recency": 2
+  },
+  {
+    "title": "Politics explores Innovation",
+    "description": "AI models are enhancing politics and innovation sectors.",
+    "popularity": 93,
+    "recency": 4
+  },
+  {
+    "title": "Security boosts Innovation",
+    "description": "Global leaders respond to security and innovation sectors.",
+    "popularity": 52,
+    "recency": 3
+  },
+  {
+    "title": "AI transforms Innovation",
+    "description": "Startups are changing the landscape of ai and innovation sectors.",
+    "popularity": 97,
+    "recency": 2
+  },
+  {
+    "title": "Research invests in Space",
+    "description": "Public reactions to research and space sectors.",
+    "popularity": 96,
+    "recency": 6
+  },
+  {
+    "title": "Space enhances Innovation",
+    "description": "Government regulations affect space and innovation sectors.",
+    "popularity": 53,
+    "recency": 10
+  },
+  {
+    "title": "Education implements Innovation",
+    "description": "AI models are enhancing education and innovation sectors.",
+    "popularity": 83,
+    "recency": 2
+  },
+  {
+    "title": "Innovation develops Gaming",
+    "description": "Public reactions to innovation and gaming sectors.",
+    "popularity": 90,
+    "recency": 5
+  },
+  {
+    "title": "Transportation impacts Technology",
+    "description": "Technological shifts in transportation and technology sectors.",
+    "popularity": 84,
+    "recency": 6
+  },
+  {
+    "title": "Entertainment advances Research",
+    "description": "Public reactions to entertainment and research sectors.",
+    "popularity": 62,
+    "recency": 9
+  },
+  {
+    "title": "Technology boosts Education",
+    "description": "Big data is transforming technology and education sectors.",
+    "popularity": 54,
+    "recency": 2
+  },
+  {
+    "title": "Finance enhances Gaming",
+    "description": "Experts discuss the future of finance and gaming sectors.",
+    "popularity": 61,
+    "recency": 8
+  },
+  {
+    "title": "Gaming impacts Economy",
+    "description": "Technological shifts in gaming and economy sectors.",
+    "popularity": 50,
+    "recency": 10
+  },
+  {
+    "title": "Space advances Entertainment",
+    "description": "Public reactions to space and entertainment sectors.",
+    "popularity": 56,
+    "recency": 1
+  },
+  {
+    "title": "Politics explores Space",
+    "description": "Technological shifts in politics and space sectors.",
+    "popularity": 94,
+    "recency": 5
+  },
+  {
+    "title": "Transportation transforms Gaming",
+    "description": "Major funding in transportation and gaming sectors.",
+    "popularity": 69,
+    "recency": 6
+  },
+  {
+    "title": "Healthcare impacts Education",
+    "description": "Global leaders respond to healthcare and education sectors.",
+    "popularity": 96,
+    "recency": 6
+  },
+  {
+    "title": "Education invests in Entertainment",
+    "description": "Government regulations affect education and entertainment sectors.",
+    "popularity": 94,
+    "recency": 2
+  },
+  {
+    "title": "Security disrupts Finance",
+    "description": "Major funding in security and finance sectors.",
+    "popularity": 51,
+    "recency": 7
+  },
+  {
+    "title": "Technology analyzes Entertainment",
+    "description": "A major breakthrough in technology and entertainment sectors.",
+    "popularity": 65,
+    "recency": 4
+  },
+  {
+    "title": "Gaming advances Finance",
+    "description": "Innovations are disrupting gaming and finance sectors.",
+    "popularity": 81,
+    "recency": 9
+  },
+  {
+    "title": "Finance revolutionizes Entertainment",
+    "description": "Experts discuss the future of finance and entertainment sectors.",
+    "popularity": 60,
+    "recency": 3
+  },
+  {
+    "title": "Transportation revolutionizes Politics",
+    "description": "Public reactions to transportation and politics sectors.",
+    "popularity": 90,
+    "recency": 5
+  },
+  {
+    "title": "Finance transforms Sports",
+    "description": "Global leaders respond to finance and sports sectors.",
+    "popularity": 77,
+    "recency": 1
+  },
+  {
+    "title": "Technology develops Space",
+    "description": "A major breakthrough in technology and space sectors.",
+    "popularity": 68,
+    "recency": 1
+  },
+  {
+    "title": "Energy explores Gaming",
+    "description": "Public reactions to energy and gaming sectors.",
+    "popularity": 70,
+    "recency": 2
+  },
+  {
+    "title": "Finance invests in Security",
+    "description": "Experts discuss the future of finance and security sectors.",
+    "popularity": 83,
+    "recency": 5
+  },
+  {
+    "title": "Energy enhances Education",
+    "description": "Major funding in energy and education sectors.",
+    "popularity": 57,
+    "recency": 4
+  },
+  {
+    "title": "Economy advances Transportation",
+    "description": "Quantum computing intersects with economy and transportation sectors.",
+    "popularity": 53,
+    "recency": 4
+  },
+  {
+    "title": "Entertainment analyzes Energy",
+    "description": "Innovations are disrupting entertainment and energy sectors.",
+    "popularity": 54,
+    "recency": 6
+  },
+  {
+    "title": "Finance analyzes Climate",
+    "description": "Major funding in finance and climate sectors.",
+    "popularity": 84,
+    "recency": 6
+  },
+  {
+    "title": "AI invests in Innovation",
+    "description": "Government regulations affect ai and innovation sectors.",
+    "popularity": 88,
+    "recency": 4
+  },
+  {
+    "title": "Healthcare challenges Research",
+    "description": "Big data is transforming healthcare and research sectors.",
+    "popularity": 81,
+    "recency": 5
+  },
+  {
+    "title": "Startups discovers Research",
+    "description": "Public reactions to startups and research sectors.",
+    "popularity": 99,
+    "recency": 8
+  },
+  {
+    "title": "Science explores Finance",
+    "description": "Public reactions to science and finance sectors.",
+    "popularity": 65,
+    "recency": 3
+  },
+  {
+    "title": "Startups revolutionizes Sports",
+    "description": "Studies reveal insights into startups and sports sectors.",
+    "popularity": 97,
+    "recency": 10
+  },
+  {
+    "title": "Research enhances Science",
+    "description": "Global leaders respond to research and science sectors.",
+    "popularity": 69,
+    "recency": 10
+  },
+  {
+    "title": "Technology revolutionizes Research",
+    "description": "Experts discuss the future of technology and research sectors.",
+    "popularity": 68,
+    "recency": 7
+  },
+  {
+    "title": "Finance explores Climate",
+    "description": "Experts discuss the future of finance and climate sectors.",
+    "popularity": 59,
+    "recency": 5
+  },
+  {
+    "title": "Research develops AI",
+    "description": "Quantum computing intersects with research and ai sectors.",
+    "popularity": 75,
+    "recency": 3
+  },
+  {
+    "title": "Science challenges Politics",
+    "description": "Government regulations affect science and politics sectors.",
+    "popularity": 52,
+    "recency": 6
+  },
+  {
+    "title": "Innovation develops Economy",
+    "description": "Startups are changing the landscape of innovation and economy sectors.",
+    "popularity": 87,
+    "recency": 4
+  },
+  {
+    "title": "Technology implements Finance",
+    "description": "Major funding in technology and finance sectors.",
+    "popularity": 70,
+    "recency": 9
+  },
+  {
+    "title": "Innovation impacts Education",
+    "description": "Innovations are disrupting innovation and education sectors.",
+    "popularity": 100,
+    "recency": 10
+  },
+  {
+    "title": "Security analyzes Technology",
+    "description": "Big data is transforming security and technology sectors.",
+    "popularity": 97,
+    "recency": 2
+  },
+  {
+    "title": "Transportation transforms Cryptocurrency",
+    "description": "Major funding in transportation and cryptocurrency sectors.",
+    "popularity": 54,
+    "recency": 2
+  },
+  {
+    "title": "Climate transforms AI",
+    "description": "Studies reveal insights into climate and ai sectors.",
+    "popularity": 97,
+    "recency": 2
+  },
+  {
+    "title": "Sports revolutionizes Education",
+    "description": "A major breakthrough in sports and education sectors.",
+    "popularity": 87,
+    "recency": 9
+  },
+  {
+    "title": "Security boosts Gaming",
+    "description": "Government regulations affect security and gaming sectors.",
+    "popularity": 95,
+    "recency": 7
+  },
+  {
+    "title": "Entertainment analyzes Sports",
+    "description": "Studies reveal insights into entertainment and sports sectors.",
+    "popularity": 51,
+    "recency": 4
+  },
+  {
+    "title": "Security enhances Startups",
+    "description": "A major breakthrough in security and startups sectors.",
+    "popularity": 53,
+    "recency": 1
+  },
+  {
+    "title": "Innovation challenges Finance",
+    "description": "Innovations are disrupting innovation and finance sectors.",
+    "popularity": 86,
+    "recency": 10
+  },
+  {
+    "title": "Healthcare develops Science",
+    "description": "A major breakthrough in healthcare and science sectors.",
+    "popularity": 59,
+    "recency": 5
+  },
+  {
+    "title": "Finance impacts Entertainment",
+    "description": "Security concerns rise in finance and entertainment sectors.",
+    "popularity": 92,
+    "recency": 3
+  },
+  {
+    "title": "Research boosts Healthcare",
+    "description": "Innovations are disrupting research and healthcare sectors.",
+    "popularity": 86,
+    "recency": 7
+  },
+  {
+    "title": "Climate develops Cryptocurrency",
+    "description": "Experts discuss the future of climate and cryptocurrency sectors.",
+    "popularity": 59,
+    "recency": 2
+  },
+  {
+    "title": "Gaming enhances Finance",
+    "description": "Quantum computing intersects with gaming and finance sectors.",
+    "popularity": 88,
+    "recency": 2
+  },
+  {
+    "title": "Politics revolutionizes Energy",
+    "description": "Global leaders respond to politics and energy sectors.",
+    "popularity": 75,
+    "recency": 3
+  },
+  {
+    "title": "Climate transforms Research",
+    "description": "Global leaders respond to climate and research sectors.",
+    "popularity": 85,
+    "recency": 7
+  },
+  {
+    "title": "Startups implements Gaming",
+    "description": "Technological shifts in startups and gaming sectors.",
+    "popularity": 92,
+    "recency": 1
+  },
+  {
+    "title": "Startups boosts Research",
+    "description": "AI models are enhancing startups and research sectors.",
+    "popularity": 69,
+    "recency": 1
+  },
+  {
+    "title": "Cryptocurrency boosts Economy",
+    "description": "Experts discuss the future of cryptocurrency and economy sectors.",
+    "popularity": 66,
+    "recency": 8
+  }
+]
